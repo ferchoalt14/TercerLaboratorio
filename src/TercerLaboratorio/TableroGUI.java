@@ -4,6 +4,7 @@
  */
 package TercerLaboratorio;
 
+import javax.swing.JButton;
 /**
  *
  * @author diego
@@ -17,7 +18,16 @@ public class TableroGUI extends javax.swing.JFrame {
      */
     public TableroGUI() {
         initComponents();
+        PNLcartas.setLayout(new java.awt.GridLayout(6, 6, 5, 5));
+        
+        for (int i = 0; i < 36; i++) {
+    JButton boton = new JButton();
+    PNLcartas.add(boton);
     }
+    }
+    
+    
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -37,6 +47,8 @@ public class TableroGUI extends javax.swing.JFrame {
         LBLnombrejugador1 = new javax.swing.JLabel();
         LBLnombrejugador2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        PNLcartas = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -85,7 +97,8 @@ public class TableroGUI extends javax.swing.JFrame {
                         .addGroup(PNLtableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(LBLaciertos1, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(LBLaciertos2, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(310, Short.MAX_VALUE))
+                .addContainerGap(364, Short.MAX_VALUE))
+            .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
         );
         PNLtableroLayout.setVerticalGroup(
             PNLtableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -103,24 +116,35 @@ public class TableroGUI extends javax.swing.JFrame {
                     .addComponent(LBLnombrejugador2))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(671, Short.MAX_VALUE))
+                .addGap(102, 102, 102)
+                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout PNLcartasLayout = new javax.swing.GroupLayout(PNLcartas);
+        PNLcartas.setLayout(PNLcartasLayout);
+        PNLcartasLayout.setHorizontalGroup(
+            PNLcartasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        PNLcartasLayout.setVerticalGroup(
+            PNLcartasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 599, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addComponent(PNLtablero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(28, Short.MAX_VALUE))
+            .addComponent(PNLtablero, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(PNLcartas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(22, 22, 22)
                 .addComponent(PNLtablero, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(35, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(PNLcartas, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
@@ -158,8 +182,12 @@ public class TableroGUI extends javax.swing.JFrame {
     private javax.swing.JLabel LBLjugador2;
     private javax.swing.JLabel LBLnombrejugador1;
     private javax.swing.JLabel LBLnombrejugador2;
+    private javax.swing.JPanel PNLcartas;
     private javax.swing.JPanel PNLtablero;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JSeparator jSeparator1;
     // End of variables declaration//GEN-END:variables
 }
+
+
