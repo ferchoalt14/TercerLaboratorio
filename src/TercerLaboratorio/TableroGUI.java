@@ -29,6 +29,7 @@ public class TableroGUI extends javax.swing.JFrame {
     for (int i = 0; i < 36; i++) {
 
         botones[i] = new JButton();
+        botones[i].setPreferredSize(new java.awt.Dimension(150, 100));
 
         final int posicion = i;
 
@@ -40,9 +41,17 @@ public class TableroGUI extends javax.swing.JFrame {
 
         Carta carta = juego.getCarta(posicion);
 
-        botones[posicion].setIcon(carta.getFrente());
-        botones[posicion].setText("");
+        ImageIcon icono = carta.getFrente();
 
+        java.awt.Image imagen = icono.getImage().getScaledInstance(
+        150,
+        100,
+        java.awt.Image.SCALE_SMOOTH
+            );
+
+        botones[posicion].setIcon(new ImageIcon(imagen));
+        botones[posicion].setText("");
+        
     } else if (segundaCarta == -1 && posicion != primeraCarta) {
 
         segundaCarta = posicion;
@@ -52,10 +61,10 @@ public class TableroGUI extends javax.swing.JFrame {
         ImageIcon icono = carta.getFrente();
 
         java.awt.Image imagen = icono.getImage().getScaledInstance(
-        botones[posicion].getWidth(),
-        botones[posicion].getHeight(),
+        150,
+        100,
         java.awt.Image.SCALE_SMOOTH
-        );
+            );
 
         botones[posicion].setIcon(new ImageIcon(imagen));
         botones[posicion].setText("");
