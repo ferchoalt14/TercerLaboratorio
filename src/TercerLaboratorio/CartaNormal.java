@@ -9,6 +9,21 @@ package TercerLaboratorio;
  *
  * @author David Suazo Palao
  */
-public class CartaNormal {
+import javax.swing.ImageIcon;
+
+public class CartaNormal extends Carta{
+    public CartaNormal(String id, ImageIcon Frente, ImageIcon Detras ){
+        super(id,Frente,Detras);
+    }
+    @Override
+    public void mostrar(){
+        this.descubierta=true;
+    }
     
+    @Override
+    public void ocultar(){
+        if(!emparejada){
+            this.descubierta=false;
+        }
+    }
 }
