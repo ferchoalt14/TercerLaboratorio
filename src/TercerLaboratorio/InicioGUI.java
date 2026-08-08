@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package TercerLaboratorio;
-
+import javax.swing.JOptionPane;
 /**
  *
  * @author diego
@@ -28,7 +28,7 @@ public class InicioGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
+        LBLtitulo = new javax.swing.JLabel();
         LBLjugador1 = new javax.swing.JLabel();
         LBLjugador2 = new javax.swing.JLabel();
         TXTjugador2 = new javax.swing.JTextField();
@@ -37,9 +37,9 @@ public class InicioGUI extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel1.setFont(new java.awt.Font("Anton", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("JUEGO DE MEMORIA POKEMON");
+        LBLtitulo.setFont(new java.awt.Font("Anton", 1, 24)); // NOI18N
+        LBLtitulo.setForeground(new java.awt.Color(255, 255, 255));
+        LBLtitulo.setText("JUEGO DE MEMORIA POKEMON");
 
         LBLjugador1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         LBLjugador1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -64,9 +64,6 @@ public class InicioGUI extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(311, 311, 311)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 611, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
                         .addGap(73, 73, 73)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(LBLjugador2, javax.swing.GroupLayout.DEFAULT_SIZE, 139, Short.MAX_VALUE)
@@ -74,19 +71,21 @@ public class InicioGUI extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(TXTjugador1, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(TXTjugador2, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
-            .addGroup(layout.createSequentialGroup()
-                .addGap(371, 371, 371)
-                .addComponent(BTNiniciarjuego, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TXTjugador2, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(371, 371, 371)
+                        .addComponent(BTNiniciarjuego, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 311, Short.MAX_VALUE)
+                .addComponent(LBLtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(322, 322, 322))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(80, 80, 80)
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(LBLtitulo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(37, 37, 37)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(LBLjugador1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -112,7 +111,14 @@ public class InicioGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_TXTjugador1ActionPerformed
 
     private void BTNiniciarjuegoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNiniciarjuegoActionPerformed
-        // TODO add your handling code here:
+      String jugador1 = TXTjugador1.getText().trim();
+        String jugador2 = TXTjugador2.getText().trim();
+
+if (jugador1.isEmpty() || jugador2.isEmpty()) {
+    JOptionPane.showMessageDialog(this,
+            "Ingrese el nombre de los dos jugadores para continuar");
+    return;
+}
     }//GEN-LAST:event_BTNiniciarjuegoActionPerformed
 
     /**
@@ -144,8 +150,8 @@ public class InicioGUI extends javax.swing.JFrame {
     private javax.swing.JButton BTNiniciarjuego;
     private javax.swing.JLabel LBLjugador1;
     private javax.swing.JLabel LBLjugador2;
+    private javax.swing.JLabel LBLtitulo;
     private javax.swing.JTextField TXTjugador1;
     private javax.swing.JTextField TXTjugador2;
-    private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 }
