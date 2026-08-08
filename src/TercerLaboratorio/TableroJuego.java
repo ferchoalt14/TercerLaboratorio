@@ -44,7 +44,7 @@ public class TableroJuego implements GameInterface, TurnInterface {
     };
              
     try{
-        ImageIcon Detras= cargarImagen("/imagenes/back.png");
+        ImageIcon Detras= cargarImagen("/imagenesPokemon/back.png");
         
         for (int i = 0; i < pokemones.length; i++) {
             String nombre=pokemones[i];
