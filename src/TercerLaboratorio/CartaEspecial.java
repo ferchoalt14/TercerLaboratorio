@@ -9,6 +9,6 @@ package TercerLaboratorio;
  *
  * @author David Suazo Palao
  */
-public class CartaEspecial {
+public class CartaEspecial extends Carta{
     
 }
