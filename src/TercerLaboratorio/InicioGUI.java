@@ -28,21 +28,92 @@ public class InicioGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
+        LBLjugador1 = new javax.swing.JLabel();
+        LBLjugador2 = new javax.swing.JLabel();
+        TXTjugador2 = new javax.swing.JTextField();
+        TXTjugador1 = new javax.swing.JTextField();
+        BTNiniciarjuego = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel1.setFont(new java.awt.Font("Anton", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("JUEGO DE MEMORIA POKEMON");
+
+        LBLjugador1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        LBLjugador1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBLjugador1.setText("JUGADOR 1:");
+
+        LBLjugador2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        LBLjugador2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBLjugador2.setText("JUGADOR 2:");
+
+        TXTjugador2.addActionListener(this::TXTjugador2ActionPerformed);
+
+        TXTjugador1.addActionListener(this::TXTjugador1ActionPerformed);
+
+        BTNiniciarjuego.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        BTNiniciarjuego.setText("INICIAR JUEGO");
+        BTNiniciarjuego.addActionListener(this::BTNiniciarjuegoActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(311, 311, 311)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 611, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(73, 73, 73)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(LBLjugador2, javax.swing.GroupLayout.DEFAULT_SIZE, 139, Short.MAX_VALUE)
+                            .addComponent(LBLjugador1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(TXTjugador1, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(TXTjugador2, javax.swing.GroupLayout.PREFERRED_SIZE, 245, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(371, 371, 371)
+                .addComponent(BTNiniciarjuego, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(80, 80, 80)
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(37, 37, 37)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(LBLjugador1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(TXTjugador1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(33, 33, 33)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(LBLjugador2, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(TXTjugador2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(82, 82, 82)
+                .addComponent(BTNiniciarjuego, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(401, 401, 401))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void TXTjugador2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TXTjugador2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TXTjugador2ActionPerformed
+
+    private void TXTjugador1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TXTjugador1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_TXTjugador1ActionPerformed
+
+    private void BTNiniciarjuegoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BTNiniciarjuegoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BTNiniciarjuegoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +141,11 @@ public class InicioGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BTNiniciarjuego;
+    private javax.swing.JLabel LBLjugador1;
+    private javax.swing.JLabel LBLjugador2;
+    private javax.swing.JTextField TXTjugador1;
+    private javax.swing.JTextField TXTjugador2;
+    private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 }

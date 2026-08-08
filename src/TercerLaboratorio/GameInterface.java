@@ -1,13 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
+
 package TercerLaboratorio;
 
-/**
- *
- * @author diego
- */
+
 public interface GameInterface {
+   
+    void iniciarJuego();
     
+    boolean checkPareja(int primera, int segunda);
+    
+    void finalizarJuego();
 }
