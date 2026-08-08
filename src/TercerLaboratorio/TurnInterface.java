@@ -6,5 +6,5 @@ public interface TurnInterface {
     
     void cambiarTurno();
     
-    int jugadorActual();
+    Jugador jugadorActual();
 }
