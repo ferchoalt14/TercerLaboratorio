@@ -39,16 +39,16 @@ public class TableroJuego implements GameInterface, TurnInterface {
     @Override
     public void iniciarJuego(){
         List<Carta> listaCartas=new ArrayList<>();
-        String[] pokemones={"Pikachu","Gardevoir","Tyranitar","Charizard","Gengar","Gyardos","Mimikyu","Garchomp","Metagross","Hydreigon","Lucario","Aegislash","Dragapult","Ceruledge","Scyther",
+        String[] pokemones={"Pikachu","Gardevoir","Tyranitar","Charizard","Gengar","Gyarados","Mimikyu","Garchomp","Metagross","Hydreigon","Lucario","Aegislash","Dragapult","Ceruledge","Scyther",
             "Aggron","Volcarona","Urshifu"
     };
              
     try{
-        ImageIcon Detras= cargarImagen("/imagenes/back.png");
+        ImageIcon Detras= cargarImagen("/imagenesPokemon/back.png");
         
         for (int i = 0; i < pokemones.length; i++) {
             String nombre=pokemones[i];
-            ImageIcon Frente= cargarImagen("/imagenes/"+nombre+ ".png");
+            ImageIcon Frente= cargarImagen("/imagenesPokemon/"+nombre+ ".png");
             
             if(i%2==0){
                 listaCartas.add(new CartaNormal(nombre, Frente, Detras));
@@ -72,7 +72,7 @@ public class TableroJuego implements GameInterface, TurnInterface {
         if (imgURL !=null){
             return new ImageIcon(imgURL);
         }else{
-            throw new Exception ("No se encontro archivo de imagen");
+            throw new Exception ("No se encontro: " + rutaImg);
         }
     }
     @Override

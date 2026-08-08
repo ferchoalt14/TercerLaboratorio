@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package TercerLaboratorio;
-
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 /**
  *
@@ -22,39 +22,89 @@ public class TableroGUI extends javax.swing.JFrame {
      * Creates new form TableroGUI
      */
     public TableroGUI() {
-        initComponents();
-        
-        PNLcartas.setLayout(new java.awt.GridLayout(6, 6, 5, 5));
-        
-        for (int i = 0; i < 36; i++) {
+    initComponents();
 
-         botones[i] = new JButton();
+    PNLcartas.setLayout(new java.awt.GridLayout(6, 6, 5, 5));
 
-          final int posicion = i;
+    for (int i = 0; i < 36; i++) {
 
-         botones[i].addActionListener(e -> {
+        botones[i] = new JButton();
+
+        final int posicion = i;
+
+        botones[i].addActionListener(e -> {
 
     if (primeraCarta == -1) {
+
         primeraCarta = posicion;
-        botones[posicion].setText("1");
+
+        Carta carta = juego.getCarta(posicion);
+
+        botones[posicion].setIcon(carta.getFrente());
+        botones[posicion].setText("");
 
     } else if (segundaCarta == -1 && posicion != primeraCarta) {
+
         segundaCarta = posicion;
-        botones[posicion].setText("2");
 
-        System.out.println("Ya seleccionaste dos cartas.");
-    }
-    });
+        Carta carta = juego.getCarta(posicion);
 
-    PNLcartas.add(botones[i]);
+        ImageIcon icono = carta.getFrente();
+
+        java.awt.Image imagen = icono.getImage().getScaledInstance(
+        botones[posicion].getWidth(),
+        botones[posicion].getHeight(),
+        java.awt.Image.SCALE_SMOOTH
+        );
+
+        botones[posicion].setIcon(new ImageIcon(imagen));
+        botones[posicion].setText("");
+        botones[posicion].setText("");
+
+        Carta carta1 = juego.getCarta(primeraCarta);
+        Carta carta2 = juego.getCarta(segundaCarta);
+
+        boolean pareja = juego.checkPareja(carta1, carta2);
+
+        if (pareja) {
+
+            System.out.println("¡Pareja encontrada!");
+
+        } else {
+
+            botones[primeraCarta].setIcon(null);
+            botones[segundaCarta].setIcon(null);
+
+            System.out.println("No es pareja.");
+        }
+
+        actualizarInterfaz();
+
+        primeraCarta = -1;
+        segundaCarta = -1;
     }
+});
+
+        PNLcartas.add(botones[i]);
+    }
+}
+    
+   private void actualizarInterfaz() {
+
+    LBLnombrejugador1.setText(juego.getJugador1().getNombre());
+    LBLnombrejugador2.setText(juego.getJugador2().getNombre());
+
+    LBLaciertos1.setText("ACIERTOS: " + juego.getJugador1().getAciertos());
+    LBLaciertos2.setText("ACIERTOS: " + juego.getJugador2().getAciertos());
+
+    LBLturno.setText("Turno: " + juego.getJugadorActual().getNombre());
     }
     
     public TableroGUI(String nombreJ1, String nombreJ2) {
     this();
     juego = new TableroJuego(nombreJ1, nombreJ2);
+    actualizarInterfaz();
 }
-    
 
 
     /**
@@ -74,7 +124,7 @@ public class TableroGUI extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         LBLnombrejugador1 = new javax.swing.JLabel();
         LBLnombrejugador2 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        LBLturno = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         PNLcartas = new javax.swing.JPanel();
 
@@ -100,9 +150,9 @@ public class TableroGUI extends javax.swing.JFrame {
 
         LBLnombrejugador2.setText("jugador 2");
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("Turno: Jugador 1");
+        LBLturno.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        LBLturno.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        LBLturno.setText("Turno: Jugador 1");
 
         javax.swing.GroupLayout PNLtableroLayout = new javax.swing.GroupLayout(PNLtablero);
         PNLtablero.setLayout(PNLtableroLayout);
@@ -111,7 +161,7 @@ public class TableroGUI extends javax.swing.JFrame {
             .addGroup(PNLtableroLayout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addGroup(PNLtableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(LBLturno, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(PNLtableroLayout.createSequentialGroup()
                         .addGroup(PNLtableroLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(LBLjugador2, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -143,7 +193,7 @@ public class TableroGUI extends javax.swing.JFrame {
                     .addComponent(LBLaciertos2)
                     .addComponent(LBLnombrejugador2))
                 .addGap(18, 18, 18)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(LBLturno, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(102, 102, 102)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -210,9 +260,9 @@ public class TableroGUI extends javax.swing.JFrame {
     private javax.swing.JLabel LBLjugador2;
     private javax.swing.JLabel LBLnombrejugador1;
     private javax.swing.JLabel LBLnombrejugador2;
+    private javax.swing.JLabel LBLturno;
     private javax.swing.JPanel PNLcartas;
     private javax.swing.JPanel PNLtablero;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JSeparator jSeparator1;
     // End of variables declaration//GEN-END:variables
