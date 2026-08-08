@@ -11,6 +11,11 @@ import javax.swing.JButton;
  */
 public class TableroGUI extends javax.swing.JFrame {
     
+    private JButton[] botones = new JButton[36];
+    private TableroJuego juego;
+    private int primeraCarta = -1;
+    private int segundaCarta = -1;
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TableroGUI.class.getName());
 
     /**
@@ -18,14 +23,37 @@ public class TableroGUI extends javax.swing.JFrame {
      */
     public TableroGUI() {
         initComponents();
+        
         PNLcartas.setLayout(new java.awt.GridLayout(6, 6, 5, 5));
         
         for (int i = 0; i < 36; i++) {
-    JButton boton = new JButton();
-    PNLcartas.add(boton);
+
+         botones[i] = new JButton();
+
+          final int posicion = i;
+
+         botones[i].addActionListener(e -> {
+
+    if (primeraCarta == -1) {
+        primeraCarta = posicion;
+        botones[posicion].setText("1");
+
+    } else if (segundaCarta == -1 && posicion != primeraCarta) {
+        segundaCarta = posicion;
+        botones[posicion].setText("2");
+
+        System.out.println("Ya seleccionaste dos cartas.");
+    }
+    });
+
+    PNLcartas.add(botones[i]);
     }
     }
     
+    public TableroGUI(String nombreJ1, String nombreJ2) {
+    this();
+    juego = new TableroJuego(nombreJ1, nombreJ2);
+}
     
 
 

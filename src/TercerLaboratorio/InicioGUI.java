@@ -119,6 +119,10 @@ if (jugador1.isEmpty() || jugador2.isEmpty()) {
             "Ingrese el nombre de los dos jugadores para continuar");
     return;
 }
+    TableroGUI tablero = new TableroGUI(jugador1, jugador2);
+    tablero.setVisible(true);
+
+    this.dispose();
     }//GEN-LAST:event_BTNiniciarjuegoActionPerformed
 
     /**
